@@ -30,7 +30,7 @@ No build, lint, or test commands. Plain HTML/CSS/JS.
 - Wordmark: Bodoni Moda 700, caps, +0.035em, opsz 96, max 184px. Wordmark only.
 - Data layer: IBM Plex Mono caps, +0.14em, 11 to 13px. Motto +0.42em.
 - Headline/body (future pages): Host Grotesk 500/400.
-- One line per corner: BERSBO LABS / X + LinkedIn / coordinates / copyright.
+- One line per corner: BERSBO LABS / X + LinkedIn / Hoboken, NJ + coordinates / copyright.
 - Motion: one moving system (the terrain). Slow loops, ease-in-out, nothing snaps.
 
 ## Design Intent

@@ -8,7 +8,7 @@
   --coral: #FF5C39; /* reserved: only when something is live */
   --gutter: 56px;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --wordmark: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
+  --sans: 'Host Grotesk', system-ui, sans-serif;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,7 +87,7 @@ a:focus-visible { outline: 1px solid var(--steel); outline-offset: 4px; }
   letter-spacing: .14em;
   z-index: 4;
 }
-.corner-row.top { top: 40px; font-size: 12px; }
+.corner-row.top { top: 40px; font-size: 12px; z-index: 6; }
 .corner-row.top nav { display: flex; gap: 32px; }
 .corner-row.bottom { bottom: 40px; font-size: 11px; color: var(--slate); }
 
@@ -101,14 +101,39 @@ main {
   gap: 30px;
   animation: rise 900ms ease-out both;
 }
-.wordmark {
-  font-family: var(--wordmark);
-  font-variation-settings: 'opsz' 96;
-  font-weight: 700;
-  font-size: clamp(64px, 12.8vw, 184px);
-  line-height: .9;
-  letter-spacing: .035em;
+.wordmark { line-height: 0; color: var(--frost); }
+/* Text cut wordmark (brand book v1.1): outlined SVG, never retyped. Height = cap height. */
+.wordmark svg { display: block; height: clamp(46px, 9.4vw, 136px); width: auto; max-width: calc(100vw - 2 * var(--gutter)); }
+
+/* Menu: hamburger in the top-left corner, items are placeholders for now */
+.menu-btn {
+  position: relative; z-index: 6;
+  width: 44px; height: 44px; margin: -14px 0 -14px -12px;
+  background: none; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 12px;
 }
+.menu-btn span { display: block; height: 1px; width: 20px; background: var(--frost); transition: transform 300ms ease, opacity 300ms ease; }
+.menu-btn:hover span { background: var(--mist); }
+.menu-btn:focus-visible { outline: 1px solid var(--steel); outline-offset: 2px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu {
+  position: fixed; inset: 0; z-index: 5;
+  background: rgba(10, 14, 23, .96);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 var(--gutter);
+  animation: menu-in 400ms ease-out both;
+}
+.menu[hidden] { display: none; }
+.menu ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.menu li span {
+  font-family: var(--sans); font-weight: 500;
+  font-size: clamp(40px, 7vw, 88px); line-height: 1.05; letter-spacing: -.03em;
+  color: var(--frost); opacity: .38; cursor: default;
+}
+.menu-note { margin-top: 40px; font-size: 11px; letter-spacing: .14em; color: var(--slate); }
+@keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
 .motto {
   text-align: center;
   line-height: 1.75;
@@ -139,7 +164,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot, .scan, main { animation: none; }
+  .dot, .scan, main, .menu { animation: none; }
   .dot { opacity: .45; }
   .scan { display: none; }
 }

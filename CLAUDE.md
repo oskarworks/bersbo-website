@@ -18,20 +18,20 @@ No build, lint, or test commands. Plain HTML/CSS/JS.
 
 ## Architecture
 
-- `index.html`: the page. Loads Google Fonts (Bodoni Moda 700, IBM Plex Mono 400), `styles.css`, `main.js`
+- `index.html`: the page. Loads Google Fonts (Host Grotesk for the menu, IBM Plex Mono); the wordmark is inline SVG, `styles.css`, `main.js`
 - `styles.css`: all styling and design tokens as CSS variables; terrain, scan line and fade-in animations; reduced-motion fallback
 - `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `icon-512.png`: Bodoni B (optical size 6 so it holds at 16px). Links carry ?v=N: bump it when the icon changes, Safari caches favicons hard
 - `epidemic/index.html`: password-gated client page (Name That Line game). The game is AES-GCM encrypted in the file; the word decrypts it in the browser. Never commit the plain game. Rebuild with `build_gate.py` from the Epidemic project files, don't hand-edit the ciphertext. `noindex`.
-- `main.js`: sets the footer year and builds the dot terrain (54x22 desktop, 34x16 mobile)
+- `main.js`: sets the footer year, builds the dot terrain (54x22 desktop, 34x16 mobile), and opens/closes the menu (Esc closes)
 
 ## Brand (v2, "Ink")
 
 - Ink `#0A0E17` ground · Deep Ink `#121826` surfaces · Frost `#E9EDF3` wordmark, links · Mist `#C5CCD8` body · Slate `#8791A3` metadata · Steel `#9FB4D9` terrain
 - Coral `#FF5C39` is reserved for something genuinely live (a new entity, an announcement). Never decoration.
-- Wordmark: Bodoni Moda 700, caps, +0.035em, opsz 96, max 184px. Wordmark only.
+- Wordmark: the text cut (brand book v1.1, Dec 2026): Bodoni Moda 700 at opsz 18, caps, +0.035em, inlined as an outlined SVG in `index.html` (from Assets/Logo/bersbo-wordmark-text). Never retype it. The opsz 96 display cut is retired.
 - Data layer: IBM Plex Mono caps, +0.14em, 11 to 13px. Motto +0.42em.
 - Headline/body (future pages): Host Grotesk 500/400.
-- One line per corner: BERSBO LABS / X + LinkedIn / Hoboken, NJ + coordinates / copyright.
+- One line per corner: menu button (placeholder items About, Contact, Store, not yet links) / X + LinkedIn / Hoboken, NJ + coordinates / copyright.
 - Motion: one moving system (the terrain). Slow loops, ease-in-out, nothing snaps.
 
 ## Design Intent
